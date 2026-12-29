@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import ButtonLabel from "@/components/base/ButtonLabel";
 import ContactForm from "@/components/feature/ContactForm";
-import PropertyCard from "@/components/feature/PropertyCard";
+import PropertyGrid from "@/components/feature/PropertyGrid";
 import PageHero from "@/components/layout/PageHero";
 import { contact } from "@/data/contact";
 import { mediaUrl } from "@/data/media";
@@ -172,10 +172,8 @@ function Detail({ home }: { home: Property }) {
         <section className="border-t border-foreground-950/12 bg-secondary-100 px-4 py-16 md:px-10 md:py-24">
           <div className="mx-auto max-w-[1500px]">
             <h2 className="font-heading text-[1.8rem] text-foreground-950">More homes</h2>
-            <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {others.map((item) => (
-                <PropertyCard key={item.slug} property={item} />
-              ))}
+            <div className="mt-10">
+              <PropertyGrid homes={others} />
             </div>
           </div>
         </section>

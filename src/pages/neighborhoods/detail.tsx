@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import ContactCta from "@/components/layout/ContactCta";
 import PageHero from "@/components/layout/PageHero";
-import PropertyCard from "@/components/feature/PropertyCard";
+import PropertyGrid from "@/components/feature/PropertyGrid";
 import Reveal from "@/components/base/Reveal";
 import SectionHeading from "@/components/base/SectionHeading";
 import { mediaUrl } from "@/data/media";
@@ -86,10 +86,8 @@ export default function NeighborhoodDetailPage() {
         <section className="px-4 py-16 md:px-10 md:py-24">
           <div className="mx-auto max-w-[1500px]">
             <SectionHeading label="Our listings" title={`Homes in ${hood.name}`} />
-            <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {homes.map((home) => (
-                <PropertyCard key={home.slug} property={home} />
-              ))}
+            <div className="mt-10">
+              <PropertyGrid homes={homes} />
             </div>
           </div>
         </section>

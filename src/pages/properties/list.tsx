@@ -1,10 +1,9 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import ButtonLabel from "@/components/base/ButtonLabel";
-import Reveal from "@/components/base/Reveal";
 import ContactCta from "@/components/layout/ContactCta";
 import PageHero from "@/components/layout/PageHero";
-import PropertyCard from "@/components/feature/PropertyCard";
+import PropertyGrid from "@/components/feature/PropertyGrid";
 import { mediaUrl } from "@/data/media";
 import { properties } from "@/data/properties.data";
 import type { PropertyStatus } from "@/data/types";
@@ -75,12 +74,8 @@ export default function PropertyListPage({ status }: { status: PropertyStatus })
               ? "1 home"
               : `Showing ${Math.min(shown, homes.length)} of ${homes.length} homes`}
           </p>
-          <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {homes.slice(0, shown).map((home, index) => (
-              <Reveal key={home.slug} index={index % 3} step={90}>
-                <PropertyCard property={home} />
-              </Reveal>
-            ))}
+          <div className="mt-8">
+            <PropertyGrid homes={homes.slice(0, shown)} coverShown />
           </div>
           {shown < homes.length ? (
             <div className="mt-14 text-center">
