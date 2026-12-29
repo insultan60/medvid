@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { onScrollFrame } from "@/hooks/scrollFrame";
 
 type SceneMode = "cover" | "pin";
 
@@ -26,30 +27,15 @@ export function useScrollScene<T extends HTMLElement = HTMLElement>(mode: SceneM
       return undefined;
     }
 
-    let frame = 0;
-
-    const paint = () => {
+    let last = "";
+    return onScrollFrame(() => {
       const rect = el.getBoundingClientRect();
       const travel = mode === "cover" ? rect.height || 1 : Math.max(1, rect.height - window.innerHeight);
-      const raw = -rect.top / travel;
-      const progress = Math.min(1, Math.max(0, raw));
-      el.style.setProperty("--p", progress.toFixed(4));
-    };
-
-    const schedule = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(paint);
-    };
-
-    paint();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      cancelAnimationFrame(frame);
-    };
+      const next = Math.min(1, Math.max(0, -rect.top / travel)).toFixed(4);
+      if (next === last) return undefined;
+      last = next;
+      return () => el.style.setProperty("--p", next);
+    });
   }, [mode]);
 
   return ref;

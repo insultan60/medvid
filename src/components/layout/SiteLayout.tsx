@@ -1,5 +1,5 @@
-import { Suspense, useCallback, useEffect, useLayoutEffect, useState } from "react";
-import { Outlet, useLocation, useNavigationType, useOutletContext } from "react-router-dom";
+import { Suspense, useCallback, useEffect, useState } from "react";
+import { Outlet, useLocation, useOutletContext } from "react-router-dom";
 import Navbar from "@/components/feature/Navbar";
 import Footer from "@/components/feature/Footer";
 import ContactModal from "@/components/feature/ContactModal";
@@ -16,12 +16,7 @@ export default function SiteLayout() {
   const openContact = useCallback(() => setContactOpen(true), []);
   const closeContact = useCallback(() => setContactOpen(false), []);
   const { pathname } = useLocation();
-  const navigationType = useNavigationType();
   useEffect(() => setContactOpen(false), [pathname]);
-  // New page, new top. Back and forward keep the browser's own position.
-  useLayoutEffect(() => {
-    if (navigationType !== "POP") window.scrollTo(0, 0);
-  }, [pathname, navigationType]);
   usePageSeo(pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname);
 
   return (

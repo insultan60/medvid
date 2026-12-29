@@ -2,10 +2,12 @@ import { BrowserRouter } from "react-router-dom";
 import { I18nextProvider } from "react-i18next";
 import { AppRoutes } from "@/router";
 import useButtonSpotlight from "@/hooks/useButtonSpotlight";
+import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import i18n from "@/i18n";
 
 function App() {
   useButtonSpotlight();
+  useSmoothScroll();
 
   return (
     <I18nextProvider i18n={i18n}>

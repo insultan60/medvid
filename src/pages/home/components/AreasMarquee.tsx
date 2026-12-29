@@ -10,7 +10,7 @@ const marqueeItems = [...areaNames, ...areaNames];
 export default function AreasMarquee() {
   return (
     <section className="overflow-hidden bg-primary-500 py-14 md:py-20">
-      <div className="mx-auto mb-10 flex max-w-[1500px] items-baseline justify-between gap-6 px-4 md:mb-14 md:px-10">
+      <div className="mx-auto mb-10 flex max-w-[1580px] items-baseline justify-between gap-6 px-4 md:mb-14 md:px-10">
         <h2 className="font-heading text-[1.35rem] tracking-[0.05em] text-background-50 md:text-[1.7rem]">
           Where We Work
         </h2>

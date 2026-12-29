@@ -1,3 +1,4 @@
+import Photo from "@/components/base/Photo";
 import { Link } from "react-router-dom";
 import ContactCta from "@/components/layout/ContactCta";
 import PageHero from "@/components/layout/PageHero";
@@ -20,10 +21,10 @@ export default function NeighborhoodListPage() {
             <Reveal key={hood.slug} index={index % 3} step={90}>
               <Link to={`/neighborhoods/${hood.slug}`} className="group block">
                 <div className="aspect-[4/5] overflow-hidden bg-secondary-200">
-                  <img
+                  <Photo
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     src={mediaUrl(hood.image.id, 900)}
                     alt={hood.image.alt}
-                    loading="lazy"
                     className="img-push h-full w-full object-cover"
                   />
                 </div>

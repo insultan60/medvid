@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { usePlayInView } from "@/hooks/usePlayInView";
 import { heroMedia, heroShowcase } from "@/mocks/home";
 import Reveal from "@/components/base/Reveal";
 import Eyebrow from "@/components/base/Eyebrow";
@@ -18,6 +19,7 @@ import HeroGate from "@/pages/home/components/HeroGate";
  */
 export default function Hero() {
   const sceneRef = useScrollScene<HTMLElement>("cover");
+  const videoRef = usePlayInView();
   const [playing, setPlaying] = useState(false);
 
   return (
@@ -37,6 +39,7 @@ export default function Hero() {
         />
         {/* Film plate: fades in over the still once it is actually playing */}
         <video
+          ref={videoRef}
           className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-[1600ms] ease-out motion-reduce:hidden ${playing ? "opacity-100" : "opacity-0"}`}
           poster={heroShowcase.background}
           autoPlay
@@ -71,7 +74,7 @@ export default function Hero() {
       </div>
 
       <div className="scene-copy relative z-10 flex flex-1 items-center pt-[84px] md:pt-[104px]">
-        <div className="mx-auto w-full max-w-[1500px] px-4 py-12 text-center md:px-10 md:py-16">
+        <div className="mx-auto w-full max-w-[1580px] px-4 py-12 text-center md:px-10 md:py-16">
           <Reveal y={16}>
             <Eyebrow tone="light" centered>
               Los Angeles Luxury Real Estate
@@ -122,7 +125,7 @@ export default function Hero() {
 
       {/* Ledger: the bottom edge of the frame */}
       <div className="hero-ledger scene-copy relative z-10">
-        <div className="mx-auto flex max-w-[1500px] flex-col gap-5 px-4 py-6 sm:flex-row sm:items-center sm:justify-between md:px-10 md:py-7">
+        <div className="mx-auto flex max-w-[1580px] flex-col gap-5 px-4 py-6 sm:flex-row sm:items-center sm:justify-between md:px-10 md:py-7">
           <div className="flex items-center gap-3">
             <span className="relative flex h-8 w-px overflow-hidden bg-background-50/20" aria-hidden="true">
               <span className="scroll-cue block h-full w-full bg-accent-300" />

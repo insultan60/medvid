@@ -1,3 +1,4 @@
+import Photo from "@/components/base/Photo";
 import ContactCta from "@/components/layout/ContactCta";
 import PageHero from "@/components/layout/PageHero";
 import Reveal from "@/components/base/Reveal";
@@ -22,10 +23,9 @@ export default function GuidePage({ kind }: { kind: "buyers" | "sellers" }) {
             <li key={step.title} className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
               <Reveal className={index % 2 ? "md:order-2" : ""}>
                 {step.image ? (
-                  <img
+                  <Photo
                     src={mediaUrl(step.image.id, 1000)}
                     alt={step.image.alt}
-                    loading="lazy"
                     className="aspect-[4/3] w-full bg-secondary-200 object-cover"
                   />
                 ) : null}

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { usePlayInView } from "@/hooks/usePlayInView";
 import { Link } from "react-router-dom";
 import Reveal from "@/components/base/Reveal";
 import Eyebrow from "@/components/base/Eyebrow";
@@ -16,29 +16,7 @@ import { heroMedia } from "@/mocks/home";
  */
 export default function CityFilm() {
   const sceneRef = useScrollScene<HTMLElement>("pin");
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  // Decode only while the chapter is actually on screen.
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || typeof IntersectionObserver === "undefined") return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            void video.play().catch(() => undefined);
-          } else {
-            video.pause();
-          }
-        });
-      },
-      { threshold: 0.01 },
-    );
-
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, []);
+  const videoRef = usePlayInView();
 
   return (
     <section
@@ -58,7 +36,6 @@ export default function CityFilm() {
               playsInline
               loop
               muted
-              autoPlay
               preload="metadata"
               aria-label="Aerial footage of the Los Angeles skyline at sunset"
             >
@@ -91,7 +68,7 @@ export default function CityFilm() {
         {/* Copy: sits on the stage, never inside the mask, so it reads at
             every point of the open. */}
         <div className="absolute inset-x-0 bottom-0 z-20">
-          <div className="relative mx-auto max-w-[1500px] px-4 pb-10 pt-28 md:px-10 md:pb-14">
+          <div className="relative mx-auto max-w-[1580px] px-4 pb-10 pt-28 md:px-10 md:pb-14">
             <div className="flex flex-col gap-9 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
               <div className="max-w-2xl">
                 <Reveal y={14}>

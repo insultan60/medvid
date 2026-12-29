@@ -1,3 +1,4 @@
+import Photo from "@/components/base/Photo";
 import { Link } from "react-router-dom";
 import Reveal from "@/components/base/Reveal";
 import SectionHeading from "@/components/base/SectionHeading";
@@ -70,7 +71,8 @@ export default function FeaturedProperties() {
                 >
                   <Link to={`/properties/${property.id}`} className="group block cursor-pointer">
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary-200">
-                      <img
+                      <Photo
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                         src={property.image}
                         alt={`${property.name}, ${property.address}. Luxury home listed by Team Medved`}
                         title={`${property.name}, ${property.address}`}

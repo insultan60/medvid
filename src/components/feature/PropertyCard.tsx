@@ -1,3 +1,4 @@
+import Photo from "@/components/base/Photo";
 import { Link } from "react-router-dom";
 import { mediaUrl } from "@/data/media";
 import { propertyFacts } from "@/data/format";
@@ -9,10 +10,10 @@ export default function PropertyCard({ property }: { property: Property }) {
   return (
     <Link to={`/properties/${property.slug}`} className="group block cursor-pointer">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary-200">
-        <img
+        <Photo
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           src={mediaUrl(property.images[0].id, 900)}
           alt={`${property.name}, ${property.address}`}
-          loading="lazy"
           className="img-push h-full w-full object-cover object-center"
         />
         <span className="absolute left-0 top-0 bg-primary-500 px-3 py-1.5 font-label text-[10px] text-background-50">

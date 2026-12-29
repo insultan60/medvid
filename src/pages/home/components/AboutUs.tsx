@@ -1,3 +1,4 @@
+import Photo from "@/components/base/Photo";
 import { Link } from "react-router-dom";
 import Reveal from "@/components/base/Reveal";
 import StackPanel from "@/components/base/StackPanel";
@@ -38,8 +39,9 @@ export default function AboutUs({ onOpenContact }: AboutUsProps) {
           {/* Imagery: the same square-cut plate, with its small ink caption */}
           <Reveal x={-30} y={0} delay={60}>
             <div className="relative mx-auto w-full max-w-[460px]">
-              <div className="aspect-[3/4] w-full overflow-hidden">
-                <img
+              <div className="aspect-[3/4] w-full overflow-hidden bg-secondary-200">
+                <Photo
+                  sizes="(min-width: 768px) 460px, 100vw"
                   src={aboutImage}
                   alt="Karen Medved, Los Angeles luxury real estate agent with Team Medved"
                   title="About Team Medved, Los Angeles luxury real estate"

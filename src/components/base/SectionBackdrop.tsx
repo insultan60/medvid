@@ -57,6 +57,8 @@ export default function SectionBackdrop({
         <img
           src={image}
           alt=""
+          loading="lazy"
+          decoding="async"
           className={`h-full w-full object-cover object-center ${position} ${
             motion ? "animate-ken-burns" : ""
           }`}

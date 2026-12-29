@@ -35,7 +35,7 @@ export default function Reveal({
   y = 30,
   x = 0,
   scale = 1,
-  duration = 1100,
+  duration = 850,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -58,7 +58,7 @@ export default function Reveal({
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -60px 0px" },
+      { threshold: 0, rootMargin: "0px 0px -40px 0px" },
     );
 
     observer.observe(el);
@@ -76,7 +76,7 @@ export default function Reveal({
   };
 
   return (
-    <div ref={ref} style={style} className={`transition will-change-transform ${className}`}>
+    <div ref={ref} style={style} className={`transition ${visible ? "" : "will-change-transform"} ${className}`}>
       {children}
     </div>
   );

@@ -1,4 +1,7 @@
+import Photo from "@/components/base/Photo";
 import { Link } from "react-router-dom";
+import ButtonLabel from "@/components/base/ButtonLabel";
+import { useOpenContact } from "@/components/layout/SiteLayout";
 import ContactCta from "@/components/layout/ContactCta";
 import PageHero from "@/components/layout/PageHero";
 import PropertyCard from "@/components/feature/PropertyCard";
@@ -22,20 +25,36 @@ const bio = [
 const pastSales = properties.filter((home) => home.status === "sold").slice(0, 6);
 
 export default function AboutPage() {
+  const openContact = useOpenContact();
   return (
     <>
       <PageHero
         label="Team Medved"
         title="Meet the Team"
+        description="Karen Medved brings nearly three decades of experience to buyers, sellers, investors and families across Los Angeles."
         image={mediaUrl(TEAM_PHOTO, 1920)}
         focus="50% 15%"
-      />
+      >
+        <div className="mt-8 flex flex-wrap items-center gap-6">
+          <button
+            type="button"
+            onClick={openContact}
+            className="btn btn-fill inline-flex cursor-pointer items-center gap-3 bg-primary-500 px-8 py-4 btn-label text-background-50"
+          >
+            <ButtonLabel>Contact Us</ButtonLabel>
+          </button>
+          <a href={contact.phoneHref} className="link-underline font-body text-sm text-foreground-800">
+            {contact.phone}
+          </a>
+        </div>
+      </PageHero>
 
       <section className="px-4 py-20 md:px-10 md:py-28">
         <div className="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
             <div className="lg:sticky lg:top-[120px]">
-              <img
+              <Photo
+                sizes="(min-width: 768px) 520px, 100vw"
                 src={mediaUrl("lp:omknmejiigj4ybcp4vhc", 1000)}
                 alt="Karen Medved"
                 className="aspect-[4/5] w-full max-w-[520px] object-cover object-top"

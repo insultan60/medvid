@@ -1,3 +1,4 @@
+import Photo from "@/components/base/Photo";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Reveal from "@/components/base/Reveal";
@@ -25,7 +26,7 @@ export default function Neighborhoods() {
 
   return (
     <section id="neighborhoods" className="relative py-20 md:py-28">
-      <div className="mx-auto max-w-[1500px] px-4 md:px-10">
+      <div className="mx-auto max-w-[1580px] px-4 md:px-10">
         <SectionHeading
           index="05"
           label="Where We Live"
@@ -80,8 +81,9 @@ export default function Neighborhoods() {
             className="w-[260px] shrink-0 snap-start md:w-[330px]"
           >
             <Link to={`/neighborhoods/${hood.slug}`} className="group block cursor-pointer">
-              <div className="relative aspect-[3/4] w-full overflow-hidden">
-                <img
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-secondary-200">
+                <Photo
+                  sizes="330px"
                   src={hood.image}
                   alt={`${hood.name} neighborhood guide. Team Medved Los Angeles real estate`}
                   title={`${hood.name}, Team Medved`}
@@ -112,7 +114,7 @@ export default function Neighborhoods() {
         ))}
       </div>
 
-      <div className="mx-auto mt-3 max-w-[1500px] px-4 md:px-10">
+      <div className="mx-auto mt-3 max-w-[1580px] px-4 md:px-10">
         <div className="h-px w-full bg-primary-950/12" aria-hidden="true">
           <div
             className="h-full bg-accent-600 transition-[width] duration-200 ease-out"
@@ -121,7 +123,7 @@ export default function Neighborhoods() {
         </div>
       </div>
 
-      <div className="mx-auto mt-6 flex max-w-[1500px] items-center gap-4 px-4 md:hidden md:px-10">
+      <div className="mx-auto mt-6 flex max-w-[1580px] items-center gap-4 px-4 md:hidden md:px-10">
         <Link
           to="/communities"
           className="link-underline cursor-pointer whitespace-nowrap font-body text-[0.85rem] font-light text-foreground-800"

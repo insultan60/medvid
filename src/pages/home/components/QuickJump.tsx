@@ -1,3 +1,4 @@
+import Photo from "@/components/base/Photo";
 import { Link } from "react-router-dom";
 import Reveal from "@/components/base/Reveal";
 import SectionHeading from "@/components/base/SectionHeading";
@@ -19,8 +20,9 @@ export default function QuickJump() {
           {quickJumpCards.map((card, index) => (
             <Reveal key={card.title} index={index} step={150} y={34} className="h-full">
               <Link to={card.to} className="group flex h-full cursor-pointer flex-col">
-                <div className="relative aspect-square w-full overflow-hidden">
-                  <img
+                <div className="relative aspect-square w-full overflow-hidden bg-secondary-200">
+                  <Photo
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     src={card.image}
                     alt={`${card.title}, Team Medved Los Angeles real estate`}
                     title={`${card.title}, Team Medved`}

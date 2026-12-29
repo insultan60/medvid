@@ -1,3 +1,4 @@
+import Photo from "@/components/base/Photo";
 import { Link } from "react-router-dom";
 import Reveal from "@/components/base/Reveal";
 import { buySellPanels } from "@/mocks/home";
@@ -17,11 +18,11 @@ export default function BuySellSplit() {
             >
               <Link
                 to={panel.to}
-                className={`group relative flex cursor-pointer flex-col justify-end overflow-hidden ${
+                className={`group relative flex cursor-pointer bg-secondary-200 flex-col justify-end overflow-hidden ${
                   index === 0 ? "h-[440px] md:h-[640px]" : "h-[440px] md:h-[500px]"
                 }`}
               >
-                <img
+                <Photo
                   src={panel.image}
                   alt={`${panel.title}, Team Medved Los Angeles real estate guidance`}
                   title={`${panel.title}, Team Medved`}

@@ -1,3 +1,4 @@
+import { usePlayInView } from "@/hooks/usePlayInView";
 import Reveal from "@/components/base/Reveal";
 import StackPanel from "@/components/base/StackPanel";
 import { useParallax } from "@/hooks/useParallax";
@@ -17,6 +18,7 @@ interface WorkWithUsProps {
  * the newsletter band before the feed scrolls past it.
  */
 export default function WorkWithUs({ onOpenContact }: WorkWithUsProps) {
+  const videoRef = usePlayInView();
   const parallaxRef = useParallax<HTMLDivElement>(0.12);
 
   return (
@@ -31,13 +33,13 @@ export default function WorkWithUs({ onOpenContact }: WorkWithUsProps) {
         className="absolute inset-x-0 -top-[15%] -bottom-[15%] will-change-transform"
       >
         <video
+          ref={videoRef}
           className="h-full w-full animate-ken-burns object-cover object-center"
           poster={heroMedia.poster}
           playsInline
           loop
           muted
-          autoPlay
-          preload="auto"
+          preload="none"
           aria-label="Aerial footage of the Los Angeles skyline at sunset, Team Medved luxury real estate"
         >
           <source src={heroMedia.webm} type="video/webm" />

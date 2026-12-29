@@ -81,10 +81,10 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
         className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-700 ${
           overHero
             ? "border-background-50/15 bg-transparent"
-            : "border-foreground-950/12 bg-background-50/95 backdrop-blur-sm"
+            : "border-foreground-950/12 bg-background-50/95"
         }`}
       >
-        <div className="mx-auto flex h-[68px] max-w-[1500px] items-center justify-between gap-6 px-4 md:h-[84px] md:px-10">
+        <div className="mx-auto flex h-[68px] max-w-[1580px] items-center justify-between gap-6 px-4 md:h-[84px] md:px-10">
           <Link to="/" className="flex items-center" aria-label="Team Medved home">
             <img
               src={overHero ? logos.light : logos.dark}

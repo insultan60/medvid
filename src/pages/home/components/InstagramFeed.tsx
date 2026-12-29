@@ -1,3 +1,4 @@
+import Photo from "@/components/base/Photo";
 import Reveal from "@/components/base/Reveal";
 import SectionHeading from "@/components/base/SectionHeading";
 import { instagramTiles } from "@/mocks/home";
@@ -41,12 +42,12 @@ export default function InstagramFeed() {
                 target="_blank"
                 rel="nofollow noopener noreferrer"
                 aria-label="Open Team Medved on Instagram"
-                className="group relative block aspect-square w-full overflow-hidden"
+                className="group relative block aspect-square w-full overflow-hidden bg-secondary-200"
               >
-                <img
+                <Photo
+                  sizes="(min-width: 1024px) 17vw, 50vw"
                   src={tile.image}
                   alt={tile.alt}
-                  loading="lazy"
                   className="img-push absolute inset-0 h-full w-full object-cover object-top"
                 />
                 <span className="veil" aria-hidden="true" />

@@ -10,3 +10,12 @@ export function mediaUrl(id: string, width: number): string {
   }
   return id;
 }
+
+const WIDTHS = [400, 640, 900, 1280, 1920];
+
+/** The same photo in several widths, so each screen downloads only what it needs. */
+export function photoSrcSet(url: string): string | undefined {
+  const width = /([/,]w(?:idth=|_))\d+/;
+  if (!width.test(url)) return undefined;
+  return WIDTHS.map((w) => `${url.replace(width, `$1${w}`)} ${w}w`).join(", ");
+}

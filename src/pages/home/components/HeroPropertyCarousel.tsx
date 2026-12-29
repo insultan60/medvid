@@ -1,3 +1,4 @@
+import Photo from "@/components/base/Photo";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { featuredProperties } from "@/mocks/home";
@@ -40,7 +41,7 @@ export default function HeroPropertyCarousel() {
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
     >
-      <div className="mx-auto max-w-[1500px] px-4 py-12 md:px-10 md:py-16">
+      <div className="mx-auto max-w-[1580px] px-4 py-12 md:px-10 md:py-16">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-foreground-950/12 pb-5">
           <div className="flex items-baseline gap-4">
             <span className="font-label text-[9px] text-foreground-700">Now Showing</span>
@@ -89,8 +90,9 @@ export default function HeroPropertyCarousel() {
                   tabIndex={isActive ? 0 : -1}
                   className="group grid w-full shrink-0 cursor-pointer grid-cols-1 items-center gap-7 md:grid-cols-[380px_1fr] md:gap-9 lg:grid-cols-[560px_1fr] lg:gap-12"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden ">
-                    <img
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary-200">
+                    <Photo
+                      sizes="(min-width: 1024px) 560px, (min-width: 768px) 380px, 100vw"
                       src={property.image}
                       alt={`${property.name}, ${property.address}. Luxury home listed by Team Medved`}
                       title={`${property.name}, ${property.address}`}

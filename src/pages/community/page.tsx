@@ -1,3 +1,4 @@
+import Photo from "@/components/base/Photo";
 import ContactCta from "@/components/layout/ContactCta";
 import PageHero from "@/components/layout/PageHero";
 import Reveal from "@/components/base/Reveal";
@@ -29,11 +30,13 @@ export default function CommunityPage() {
             <div className="mt-10 columns-1 gap-5 sm:columns-2 lg:columns-3">
               {event.images.map((photo) => (
                 <Reveal key={photo.id} y={20} className="mb-5 break-inside-avoid">
-                  <img
+                  <Photo
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     src={mediaUrl(photo.id, 900)}
                     alt={photo.alt}
-                    loading="lazy"
-                    className="min-h-[120px] w-full bg-secondary-200"
+                    width={photo.size?.[0]}
+                    height={photo.size?.[1]}
+                    className="h-auto w-full bg-secondary-200"
                   />
                 </Reveal>
               ))}

@@ -1,3 +1,4 @@
+import Photo from "@/components/base/Photo";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Eyebrow from "@/components/base/Eyebrow";
@@ -28,38 +29,40 @@ export default function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <section className="grid bg-primary-950 md:min-h-[clamp(380px,31vw,640px)] md:grid-cols-2">
-      {image ? (
-        <div className="relative aspect-[3/2] overflow-hidden md:order-2 md:aspect-auto">
-          <img
-            src={image}
-            alt=""
-            fetchPriority="high"
-            style={{ objectPosition: focus }}
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+    <section className="bg-secondary-100 px-4 pb-10 pt-4 md:px-10 md:py-12">
+      <div className="mx-auto grid max-w-[1500px] items-center gap-8 md:grid-cols-2 md:gap-12 lg:gap-16">
+        {image ? (
+          <div className="relative aspect-[3/2] overflow-hidden bg-secondary-200 md:order-2 md:aspect-[8/5]">
+            <Photo
+              src={image}
+              alt=""
+              eager
+              style={{ objectPosition: focus }}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
+        ) : null}
+        <div>
+          {parent ? (
+            <Link
+              to={parent.to}
+              className="mb-6 flex w-fit items-center gap-2 font-body text-xs text-foreground-700 transition-colors hover:text-foreground-950"
+            >
+              <i className="ri-arrow-left-line" aria-hidden="true" />
+              {parent.label}
+            </Link>
+          ) : null}
+          <Eyebrow>{label}</Eyebrow>
+          <h1 className="mt-5 max-w-4xl font-heading text-[2.4rem] leading-[1.04] tracking-[-0.03em] text-foreground-950 md:text-[2.7rem] lg:text-[3.4rem] xl:text-[3.8rem]">
+            {title}
+          </h1>
+          {description ? (
+            <p className="mt-5 max-w-xl font-body text-[0.95rem] font-light leading-[1.7] text-foreground-700">
+              {description}
+            </p>
+          ) : null}
+          {children}
         </div>
-      ) : null}
-      <div className="flex w-full flex-col justify-center px-4 py-10 md:py-14 md:pl-10 md:pr-12 lg:pr-16 min-[1580px]:pl-[calc((100vw-1500px)/2)]">
-        {parent ? (
-          <Link
-            to={parent.to}
-            className="mb-6 inline-flex items-center gap-2 font-body text-xs text-background-50/80 transition-colors hover:text-background-50"
-          >
-            <i className="ri-arrow-left-line" aria-hidden="true" />
-            {parent.label}
-          </Link>
-        ) : null}
-        <Eyebrow tone="light">{label}</Eyebrow>
-        <h1 className="mt-5 max-w-4xl font-heading text-[2.4rem] leading-[1.04] tracking-[-0.03em] text-background-50 md:text-[2.7rem] lg:text-[3.4rem] xl:text-[3.8rem]">
-          {title}
-        </h1>
-        {description ? (
-          <p className="mt-5 max-w-xl font-body text-[0.95rem] font-light leading-[1.7] text-background-50/85">
-            {description}
-          </p>
-        ) : null}
-        {children}
       </div>
     </section>
   );

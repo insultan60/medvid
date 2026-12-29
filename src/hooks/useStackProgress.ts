@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { onScrollFrame } from "@/hooks/scrollFrame";
 
 /**
  * Scroll-stack progress.
@@ -20,39 +21,21 @@ export function useStackProgress<T extends HTMLElement = HTMLElement>() {
     if (!el || typeof window === "undefined") return;
 
     const query = window.matchMedia("(min-width: 768px)");
-    let frame = 0;
-
-    const paint = () => {
-      if (!query.matches) {
-        el.style.removeProperty("--stack-progress");
-        return;
+    let last = "";
+    return onScrollFrame(() => {
+      let progress = 0;
+      if (query.matches) {
+        const rect = el.getBoundingClientRect();
+        const height = rect.height || 1;
+        const next = el.nextElementSibling;
+        const nextTop = next ? next.getBoundingClientRect().top : rect.top + height;
+        progress = Math.min(1, Math.max(0, 1 - (nextTop - rect.top) / height));
       }
-
-      const rect = el.getBoundingClientRect();
-      const height = rect.height || 1;
-      const next = el.nextElementSibling as HTMLElement | null;
-      const nextTop = next ? next.getBoundingClientRect().top : rect.top + height;
-      const raw = 1 - (nextTop - rect.top) / height;
-      const progress = Math.min(1, Math.max(0, raw));
-      el.style.setProperty("--stack-progress", progress.toFixed(3));
-    };
-
-    const schedule = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(paint);
-    };
-
-    paint();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
-    query.addEventListener("change", schedule);
-
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      query.removeEventListener("change", schedule);
-      cancelAnimationFrame(frame);
-    };
+      const value = progress.toFixed(3);
+      if (value === last) return undefined;
+      last = value;
+      return () => el.style.setProperty("--stack-progress", value);
+    });
   }, []);
 
   return ref;

@@ -1,3 +1,4 @@
+import Photo from "@/components/base/Photo";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import ButtonLabel from "@/components/base/ButtonLabel";
@@ -68,7 +69,7 @@ function Detail({ home }: { home: Property }) {
         image={mediaUrl(home.images[0].id, 1920)}
         parent={{ label: parents[home.status], to: `/properties/${home.status}` }}
       >
-        <p className="mt-6 font-heading text-[1.6rem] text-background-50 md:text-[2rem]">
+        <p className="mt-6 font-heading text-[1.6rem] text-foreground-950 md:text-[2rem]">
           {home.price}
         </p>
       </PageHero>
@@ -143,10 +144,10 @@ function Detail({ home }: { home: Property }) {
                   aria-label={`Open photo ${index + 1} of ${total}`}
                   className="group aspect-[4/3] cursor-pointer overflow-hidden bg-secondary-200"
                 >
-                  <img
+                  <Photo
+                    sizes="(min-width: 768px) 33vw, 50vw"
                     src={mediaUrl(photo.id, 800)}
                     alt={photo.alt}
-                    loading="lazy"
                     className="img-push h-full w-full object-cover"
                   />
                 </button>
