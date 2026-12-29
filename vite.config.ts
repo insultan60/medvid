@@ -7,7 +7,10 @@ import { pageSeo } from "./src/data/seo";
 // import { readdyJsxRuntimeProxyPlugin } from "./vite.jsx-runtime-proxy";
 
 // Where this build is hosted. Link previews need full addresses that really open.
-const siteUrl = (process.env.SITE_URL || "https://teammedved.net").replace(/\/$/, "");
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = (
+  process.env.SITE_URL || (vercelHost ? `https://${vercelHost}` : "https://teammedved.net")
+).replace(/\/$/, "");
 
 /** Fills in the hosted address used by link previews. */
 function siteAddress(): Plugin {
