@@ -80,7 +80,7 @@ export const quickJumpCards = [
   },
 ];
 
-export const neighborhoods = [
+export const neighborhoods: { name: string; slug: string; image: string; focus?: string }[] = [
   {
     name: "Hollywood Hills",
     slug: "hollywood-hills",
@@ -126,6 +126,7 @@ export const neighborhoods = [
   {
     name: "Los Feliz",
     slug: "los-feliz",
+    focus: "78% 50%",
     image:
       "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/tvfjxeabw5g3i8neby8t",
   },
@@ -148,8 +149,9 @@ export const sectionBackdrops = {
     `${import.meta.env.BASE_URL}images/medved-band-stats-01.jpg`,
 };
 
+/** Captioned "Karen Medved" on the client's own website. */
 export const aboutImage =
-  `${import.meta.env.BASE_URL}images/karen-medved.jpg`;
+  "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1000/https://media-production.lp-cdn.com/media/omknmejiigj4ybcp4vhc";
 
 export const buySellPanels = [
   {
@@ -158,7 +160,7 @@ export const buySellPanels = [
     cta: "Learn More",
     to: "/buyers-guide",
     image:
-      "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/o7gd4id3wrlu5j4xkvzp",
+      "https://res.cloudinary.com/luxuryp/images/w_1280,c_limit,f_auto,q_auto/t9yqchime5t7zwbtritm/step-2",
   },
   {
     title: "Selling A Home?",
@@ -166,7 +168,7 @@ export const buySellPanels = [
     cta: "Learn More",
     to: "/sellers-guide",
     image:
-      "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/obq14glac3urjesrxv3o",
+      "https://res.cloudinary.com/luxuryp/images/w_1280,c_limit,f_auto,q_auto/nj1wdgz8cams5be1srbf/step-1-1-1",
   },
 ];
 

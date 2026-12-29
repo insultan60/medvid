@@ -4,13 +4,11 @@ import { resolve } from "node:path";
 import AutoImport from "unplugin-auto-import/vite";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pageSeo } from "./src/data/seo";
+import { SITE_ADDRESS } from "./src/data/site";
 // import { readdyJsxRuntimeProxyPlugin } from "./vite.jsx-runtime-proxy";
 
 // Where this build is hosted. Link previews need full addresses that really open.
-const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const siteUrl = (
-  process.env.SITE_URL || (vercelHost ? `https://${vercelHost}` : "https://teammedved.net")
-).replace(/\/$/, "");
+const siteUrl = (process.env.SITE_URL || SITE_ADDRESS).replace(/\/$/, "");
 
 /** Fills in the hosted address used by link previews. */
 function siteAddress(): Plugin {
@@ -40,12 +38,12 @@ function staticPages(): Plugin {
       for (const [path, seo] of Object.entries(pageSeo)) {
         const title = escape(seo.title);
         const description = escape(seo.description);
-        const url = `https://teammedved.net${path}`;
+        const url = `${SITE_ADDRESS}${path}`;
         let html = template
           .replace(/<title>[^<]*<\/title>/, () => `<title>${title}</title>`)
           .replace(/(<meta name="description" content=")[^"]*/, (_, tag) => tag + description)
           .replace(/(<link rel="canonical" href=")[^"]*/, (_, tag) => tag + url)
-          .replace(/(<meta property="og:url" content=")[^"]*/, (_, tag) => `${tag}${siteUrl}${path}/`)
+          .replace(/(<meta property="og:url" content=")[^"]*/, (_, tag) => `${tag}${siteUrl}${path}`)
           .replace(/(<meta (?:property="og|name="twitter):title" content=")[^"]*/g, (_, tag) => tag + title)
           .replace(/(<meta (?:property="og|name="twitter):description" content=")[^"]*/g, (_, tag) => tag + description);
         const image = seo.image;
@@ -58,6 +56,17 @@ function staticPages(): Plugin {
         mkdirSync(resolve(outDir, path.slice(1)), { recursive: true });
         writeFileSync(resolve(outDir, path.slice(1), "index.html"), html);
       }
+      // Lists every page for search engines.
+      const pages = ["/", ...Object.keys(pageSeo)];
+      const urls = pages.map((path) => `  <url><loc>${SITE_ADDRESS}${path}</loc></url>`).join("\n");
+      writeFileSync(
+        resolve(outDir, "sitemap.xml"),
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+      );
+      writeFileSync(
+        resolve(outDir, "robots.txt"),
+        `User-agent: *\nAllow: /\n\nSitemap: ${SITE_ADDRESS}/sitemap.xml\n`,
+      );
     },
   };
 }

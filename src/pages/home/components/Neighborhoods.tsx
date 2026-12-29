@@ -85,7 +85,8 @@ export default function Neighborhoods() {
                   src={hood.image}
                   alt={`${hood.name} neighborhood guide. Team Medved Los Angeles real estate`}
                   title={`${hood.name}, Team Medved`}
-                  className="img-push h-full w-full object-cover object-top"
+                  style={{ objectPosition: hood.focus ?? "50% 0%" }}
+                  className="img-push h-full w-full object-cover"
                 />
                 <span className="veil" aria-hidden="true" />
                 <span className="veil-content absolute inset-0 flex items-center justify-center">

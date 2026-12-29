@@ -69,7 +69,7 @@ export default function FeaturedProperties() {
                   className={index % 2 === 1 ? "sm:mt-14" : ""}
                 >
                   <Link to={`/properties/${property.id}`} className="group block cursor-pointer">
-                    <div className="relative aspect-[4/5] w-full overflow-hidden bg-secondary-200">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary-200">
                       <img
                         src={property.image}
                         alt={`${property.name}, ${property.address}. Luxury home listed by Team Medved`}

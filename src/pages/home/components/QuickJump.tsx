@@ -19,12 +19,12 @@ export default function QuickJump() {
           {quickJumpCards.map((card, index) => (
             <Reveal key={card.title} index={index} step={150} y={34} className="h-full">
               <Link to={card.to} className="group flex h-full cursor-pointer flex-col">
-                <div className="relative aspect-[4/5] w-full overflow-hidden">
+                <div className="relative aspect-square w-full overflow-hidden">
                   <img
                     src={card.image}
                     alt={`${card.title}, Team Medved Los Angeles real estate`}
                     title={`${card.title}, Team Medved`}
-                    className="img-push h-full w-full object-cover object-top"
+                    className="img-push h-full w-full object-cover object-[center_20%]"
                   />
                   <span className="veil" aria-hidden="true" />
                   <span className="veil-content absolute inset-0 flex items-center justify-center">

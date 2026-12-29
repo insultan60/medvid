@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { SITE_ADDRESS } from "@/data/site";
 
 /**
  * Keeps the tab title, description and canonical link in step with the page.
@@ -15,7 +16,7 @@ export function usePageSeo(path: string) {
       document.querySelector('meta[name="description"]')?.setAttribute("content", seo.description);
       document
         .querySelector('link[rel="canonical"]')
-        ?.setAttribute("href", `https://teammedved.net${path}`);
+        ?.setAttribute("href", `${SITE_ADDRESS}${path}`);
     });
     return () => {
       current = false;

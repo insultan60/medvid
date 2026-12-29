@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from "react";
 import { useNavigationType } from "react-router-dom";
+import { SITE_ADDRESS } from "@/data/site";
 import Navbar from "@/components/feature/Navbar";
 import Footer from "@/components/feature/Footer";
 import ContactModal from "@/components/feature/ContactModal";
@@ -31,7 +32,7 @@ export default function Home() {
 
   useLayoutEffect(() => {
     document.title = "Team Medved | Los Angeles Luxury Real Estate Agents";
-    document.querySelector('link[rel="canonical"]')?.setAttribute("href", "https://teammedved.net/");
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", `${SITE_ADDRESS}/`);
     if (navigationType !== "POP") window.scrollTo(0, 0);
   }, [navigationType]);
 
