@@ -11,7 +11,7 @@ export default function PropertyCard({ property }: { property: Property }) {
     <Link to={`/properties/${property.slug}`} className="group block cursor-pointer">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary-200">
         <Photo
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 50vw, (min-width: 640px) 50vw, 100vw"
           src={mediaUrl(property.images[0].id, 900)}
           alt={`${property.name}, ${property.address}`}
           className="img-push h-full w-full object-cover object-center"

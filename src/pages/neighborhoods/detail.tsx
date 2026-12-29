@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import Photo from "@/components/base/Photo";
 import ContactCta from "@/components/layout/ContactCta";
 import PageHero from "@/components/layout/PageHero";
 import PropertyGrid from "@/components/feature/PropertyGrid";
@@ -98,14 +99,26 @@ export default function NeighborhoodDetailPage() {
           <h2 className="font-heading text-[1.5rem] text-foreground-950">
             Explore other neighborhoods
           </h2>
-          <ul className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+          <ul className="mt-8 grid gap-6 sm:grid-cols-3 md:gap-8">
             {next.map((item) => (
               <li key={item.slug}>
-                <Link
-                  to={`/neighborhoods/${item.slug}`}
-                  className="link-underline font-body text-base text-foreground-800 hover:text-primary-500"
-                >
-                  {item.name}
+                <Link to={`/neighborhoods/${item.slug}`} className="group block">
+                  <div className="aspect-[3/2] overflow-hidden bg-secondary-200">
+                    <Photo
+                      sizes="(min-width: 640px) 33vw, 100vw"
+                      src={mediaUrl(item.image.id, 900)}
+                      alt={item.image.alt}
+                      style={{ objectPosition: item.image.focus }}
+                      className="img-push h-full w-full object-cover"
+                    />
+                  </div>
+                  <span className="mt-4 flex items-center justify-between font-heading text-[1.3rem] text-foreground-950">
+                    {item.name}
+                    <i
+                      className="ri-arrow-right-up-line text-lg text-foreground-500"
+                      aria-hidden="true"
+                    />
+                  </span>
                 </Link>
               </li>
             ))}

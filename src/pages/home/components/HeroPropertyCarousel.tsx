@@ -88,11 +88,11 @@ export default function HeroPropertyCarousel() {
                   to={`/properties/${property.id}`}
                   aria-hidden={!isActive}
                   tabIndex={isActive ? 0 : -1}
-                  className="group grid w-full shrink-0 cursor-pointer grid-cols-1 items-center gap-7 md:grid-cols-[380px_1fr] md:gap-9 lg:grid-cols-[560px_1fr] lg:gap-12"
+                  className="group grid w-full shrink-0 cursor-pointer grid-cols-1 items-center gap-7 md:grid-cols-2 md:gap-9 lg:grid-cols-[1.35fr_1fr] lg:gap-14"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary-200">
+                  <div className="relative aspect-[4/3] w-full lg:aspect-[8/5] overflow-hidden bg-secondary-200">
                     <Photo
-                      sizes="(min-width: 1024px) 560px, (min-width: 768px) 380px, 100vw"
+                      sizes="(min-width: 1024px) 55vw, (min-width: 768px) 50vw, 100vw"
                       src={property.image}
                       alt={`${property.name}, ${property.address}. Luxury home listed by Team Medved`}
                       title={`${property.name}, ${property.address}`}

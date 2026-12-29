@@ -1,11 +1,12 @@
 import Photo from "@/components/base/Photo";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import ButtonLabel from "@/components/base/ButtonLabel";
 import ContactForm from "@/components/feature/ContactForm";
 import PropertyGrid from "@/components/feature/PropertyGrid";
 import PageHero from "@/components/layout/PageHero";
 import { contact } from "@/data/contact";
+import { fillRow } from "@/data/fillRow";
 import { mediaUrl } from "@/data/media";
 import { properties } from "@/data/properties.data";
 import type { Property } from "@/data/types";
@@ -19,6 +20,11 @@ const parents = {
   sold: "Sold Listings",
   leased: "Leased Properties",
 };
+
+function photoSpan(index: number, total: number) {
+  const { half, fullOfTwo } = fillRow(index, total);
+  return `${half ? "md:col-span-3" : "md:col-span-2"} ${fullOfTwo ? "max-md:col-span-2" : ""}`;
+}
 
 export default function PropertyDetailPage() {
   const { slug } = useParams();
@@ -56,6 +62,9 @@ function Detail({ home }: { home: Property }) {
     ["Lot", home.lot.replace("Sq.Ft.", "sq ft").replace("Acres", "acres")],
   ].filter(([, value]) => value);
 
+  const described = home.description.length > 0;
+  const rows = [["Address", home.address], ["Price", home.price], ...facts];
+
   const others = properties
     .filter((item) => item.status === home.status && item.slug !== home.slug)
     .slice(0, 3);
@@ -78,7 +87,7 @@ function Detail({ home }: { home: Property }) {
         <div className="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <h2 className="font-heading text-[1.8rem] text-foreground-950">About this home</h2>
-            {home.description.length ? (
+            {described ? (
               <div className="mt-6 max-w-2xl space-y-5">
                 {home.description.map((paragraph) => (
                   <p
@@ -94,14 +103,47 @@ function Detail({ home }: { home: Property }) {
                 Contact Team Medved for more about this home or similar homes nearby.
               </p>
             )}
-            <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-3">
-              {facts.map(([label, value]) => (
-                <div key={label} className="border-t border-foreground-950/15 pt-3">
-                  <dt className="font-body text-xs text-foreground-600">{label}</dt>
-                  <dd className="mt-1 font-heading text-lg text-foreground-950">{value}</dd>
+            {described ? (
+              <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-3">
+                {facts.map(([label, value]) => (
+                  <div key={label} className="border-t border-foreground-950/15 pt-3">
+                    <dt className="font-body text-xs text-foreground-600">{label}</dt>
+                    <dd className="mt-1 font-heading text-lg text-foreground-950">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <>
+                {/* Older sales have no write-up, so the facts get the full column. */}
+                <dl className="mt-8 border-b border-foreground-950/15">
+                  {rows.map(([label, value]) => (
+                    <div
+                      key={label}
+                      className="flex items-baseline justify-between gap-8 border-t border-foreground-950/15 py-5"
+                    >
+                      <dt className="font-body text-sm text-foreground-600">{label}</dt>
+                      <dd className="text-right font-heading text-lg text-foreground-950">
+                        {value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-9 flex flex-wrap items-center gap-6">
+                  <Link
+                    to="/home-valuation"
+                    className="btn btn-fill inline-flex cursor-pointer items-center bg-primary-500 px-8 py-4 btn-label text-background-50"
+                  >
+                    <ButtonLabel>Get a Home Valuation</ButtonLabel>
+                  </Link>
+                  <Link
+                    to={`/properties/${home.status}`}
+                    className="link-underline font-body text-sm text-foreground-800"
+                  >
+                    {`See all ${parents[home.status].toLowerCase()}`}
+                  </Link>
                 </div>
-              ))}
-            </dl>
+              </>
+            )}
           </div>
 
           <aside className="lg:col-span-5">
@@ -135,17 +177,17 @@ function Detail({ home }: { home: Property }) {
             <h2 className="font-heading text-[1.8rem] text-foreground-950">
               Photos <span className="text-base text-foreground-600">({total})</span>
             </h2>
-            <div className="mt-8 grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-4">
+            <div className="mt-8 grid grid-cols-2 gap-2 md:grid-cols-6 md:gap-4">
               {photos.map((photo, index) => (
                 <button
                   key={photo.id}
                   type="button"
                   onClick={() => setOpen(index)}
                   aria-label={`Open photo ${index + 1} of ${total}`}
-                  className="group aspect-[4/3] cursor-pointer overflow-hidden bg-secondary-200"
+                  className={`group aspect-[4/3] cursor-pointer overflow-hidden bg-secondary-200 ${photoSpan(index, photos.length)}`}
                 >
                   <Photo
-                    sizes="(min-width: 768px) 33vw, 50vw"
+                    sizes="(min-width: 768px) 50vw, 100vw"
                     src={mediaUrl(photo.id, 800)}
                     alt={photo.alt}
                     className="img-push h-full w-full object-cover"

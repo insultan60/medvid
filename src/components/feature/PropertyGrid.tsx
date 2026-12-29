@@ -1,6 +1,7 @@
 import Reveal from "@/components/base/Reveal";
 import PropertyCard from "@/components/feature/PropertyCard";
 import PropertyFeature from "@/components/feature/PropertyFeature";
+import { fillRow } from "@/data/fillRow";
 import type { Property } from "@/data/types";
 
 interface PropertyGridProps {
@@ -19,16 +20,23 @@ export default function PropertyGrid({ homes, coverShown = false }: PropertyGrid
     );
   }
 
-  const columns = homes.length === 2 ? 2 : 3;
   return (
-    <div
-      className={`grid gap-x-8 gap-y-12 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""}`}
-    >
-      {homes.map((home, index) => (
-        <Reveal key={home.slug} index={index % columns} step={90}>
-          <PropertyCard property={home} />
-        </Reveal>
-      ))}
+    <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">
+      {homes.map((home, index) => {
+        const { half, fullOfTwo } = fillRow(index, homes.length);
+        return (
+          <Reveal
+            key={home.slug}
+            index={index % 3}
+            step={90}
+            className={`${half ? "lg:col-span-3" : "lg:col-span-2"} ${
+              fullOfTwo ? "sm:max-lg:col-span-2" : ""
+            }`}
+          >
+            <PropertyCard property={home} />
+          </Reveal>
+        );
+      })}
     </div>
   );
 }

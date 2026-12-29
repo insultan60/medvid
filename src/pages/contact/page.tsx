@@ -1,7 +1,9 @@
+import { Link } from "react-router-dom";
 import ContactForm from "@/components/feature/ContactForm";
 import PageHero from "@/components/layout/PageHero";
 import { contact } from "@/data/contact";
 import { mediaUrl } from "@/data/media";
+import { neighborhoodGuides } from "@/data/neighborhoods.data";
 
 const linkClass = "link-underline font-heading text-[1.35rem] text-foreground-950 break-words";
 
@@ -16,7 +18,7 @@ export default function ContactPage() {
         focus="50% 15%"
       />
       <section className="px-4 py-16 md:px-10 md:py-24">
-        <div className="mx-auto grid max-w-[1300px] gap-14 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-[1500px] gap-14 lg:grid-cols-12">
           <dl className="space-y-8 lg:col-span-5">
             <div>
               <dt className="font-body text-sm text-foreground-600">Phone</dt>
@@ -48,6 +50,20 @@ export default function ContactPage() {
                 <span className="mt-1 block font-body text-sm text-foreground-700">
                   {contact.city}
                 </span>
+              </dd>
+            </div>
+            <div>
+              <dt className="font-body text-sm text-foreground-600">Neighborhoods</dt>
+              <dd className="mt-3 flex flex-wrap gap-2.5">
+                {neighborhoodGuides.map((hood) => (
+                  <Link
+                    key={hood.slug}
+                    to={`/neighborhoods/${hood.slug}`}
+                    className="border border-foreground-950/20 px-4 py-2 font-body text-sm text-foreground-800 transition-colors hover:border-primary-500 hover:text-primary-500"
+                  >
+                    {hood.name}
+                  </Link>
+                ))}
               </dd>
             </div>
             <p className="border-t border-foreground-950/15 pt-6 font-body text-sm text-foreground-700">

@@ -34,8 +34,8 @@ export default function AboutUs({ onOpenContact }: AboutUsProps) {
         speed={0.045}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1400px]">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div className="relative z-10 mx-auto w-full max-w-[1500px]">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[460px_1fr] lg:gap-28">
           {/* Imagery: the same square-cut plate, with its small ink caption */}
           <Reveal x={-30} y={0} delay={60}>
             <div className="relative mx-auto w-full max-w-[460px]">
@@ -62,7 +62,7 @@ export default function AboutUs({ onOpenContact }: AboutUsProps) {
 
           {/* Copy: held to a reading measure so the photograph keeps a lane of
               its own down the right-hand edge of the section */}
-          <div className="max-w-xl">
+          <div className="max-w-xl lg:max-w-3xl">
             <SectionHeading index="04" label="About Us" title="Team Medved" />
 
             <Reveal y={24} delay={120}>

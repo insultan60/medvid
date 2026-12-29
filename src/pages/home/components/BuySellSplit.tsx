@@ -7,20 +7,17 @@ export default function BuySellSplit() {
   return (
     <section id="buying" className="px-4 pb-20 pt-20 md:px-10 md:pb-28 md:pt-28">
       <div className="mx-auto max-w-[1500px]">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-[1.12fr_0.88fr] md:items-start md:gap-8">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
           {buySellPanels.map((panel, index) => (
             <Reveal
               key={panel.title}
               index={index}
               step={160}
               y={38}
-              className={index === 1 ? "md:mt-24" : ""}
             >
               <Link
                 to={panel.to}
-                className={`group relative flex cursor-pointer bg-secondary-200 flex-col justify-end overflow-hidden ${
-                  index === 0 ? "h-[440px] md:h-[640px]" : "h-[440px] md:h-[500px]"
-                }`}
+                className="group relative flex h-[440px] cursor-pointer flex-col justify-end overflow-hidden bg-secondary-200 md:h-[600px]"
               >
                 <Photo
                   src={panel.image}

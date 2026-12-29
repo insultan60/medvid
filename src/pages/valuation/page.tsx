@@ -61,8 +61,8 @@ export default function ValuationPage() {
               description="It's good practice to stay informed about how much equity you have in your home and how much you may be able to borrow against it or sell it for."
             />
             <div className="mt-10">
-              {questions.map((item) => (
-                <details key={item.q} className="group border-t border-foreground-950/15 py-5">
+              {questions.map((item, index) => (
+                <details key={item.q} open={index === 0} className="group border-t border-foreground-950/15 py-5">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-heading text-lg text-foreground-950">
                     {item.q}
                     <i

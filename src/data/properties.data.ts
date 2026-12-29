@@ -637,10 +637,6 @@ export const properties: Property[] = [
       {
         "id": "lp:nBw1zr3KLNFiuBao",
         "alt": "17173 Strawberry Dr."
-      },
-      {
-        "id": "lp:cvxsmv0ke5zqrkqvpfk0",
-        "alt": "Compass"
       }
     ],
     "description": []
@@ -1155,10 +1151,6 @@ export const properties: Property[] = [
       {
         "id": "lp:ctvwldtpxzmkehfdkdba",
         "alt": "“The time you spend with family keeps your inner clock running.” ~ Anonymous"
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []
@@ -1216,10 +1208,6 @@ export const properties: Property[] = [
       {
         "id": "lp:PWpW59kUeFDxCFrv",
         "alt": "11617 Otsego St"
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []
@@ -1343,10 +1331,6 @@ export const properties: Property[] = [
       {
         "id": "lp:34WCV62ZnZEkyGd9",
         "alt": "12256 La Maida St."
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []
@@ -1366,10 +1350,6 @@ export const properties: Property[] = [
       {
         "id": "lp:X1krZ3BiiViWkeyG",
         "alt": "1242 Berkeley St, #15"
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []
@@ -1454,10 +1434,6 @@ export const properties: Property[] = [
       {
         "id": "lp:xOlvbDjJKhqYa9Oj",
         "alt": "12454 Kling St"
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []
@@ -1477,10 +1453,6 @@ export const properties: Property[] = [
       {
         "id": "lp:zYuUUyTCr07U0xPT",
         "alt": "14116 Califa St"
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []
@@ -1500,10 +1472,6 @@ export const properties: Property[] = [
       {
         "id": "lp:7POjUDnO5qE8NgK6",
         "alt": "1772 Crescent Heights Blvd"
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []
@@ -1523,10 +1491,6 @@ export const properties: Property[] = [
       {
         "id": "lp:tcKzbpJQ2YtKpwof",
         "alt": "1870 Veteran Ave, #104"
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []
@@ -1677,10 +1641,6 @@ export const properties: Property[] = [
       {
         "id": "lp:3R8P2cgSq3a8Qo1Z",
         "alt": "2047 Rangeview Dr"
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []
@@ -1962,10 +1922,6 @@ export const properties: Property[] = [
       {
         "id": "lp:TfdeD3RwYLZKXOou",
         "alt": "3110 La Suvida Dr"
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []
@@ -1985,10 +1941,6 @@ export const properties: Property[] = [
       {
         "id": "lp:n8Qr4Vhc8I9bjExR",
         "alt": "3215 Tareco Dr"
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []
@@ -2241,10 +2193,6 @@ export const properties: Property[] = [
       {
         "id": "lp:w6zgnTWJ15uAXdyF",
         "alt": "3256 Hillock Dr"
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []
@@ -2264,10 +2212,6 @@ export const properties: Property[] = [
       {
         "id": "lp:TbWe4tuMZU4BHK4O",
         "alt": "325 North Hollywood Way"
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []
@@ -2488,10 +2432,6 @@ export const properties: Property[] = [
       {
         "id": "lp:bmtOxB6NBRYvoSdA",
         "alt": "3388 Tareco Dr"
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []
@@ -2552,10 +2492,6 @@ export const properties: Property[] = [
       {
         "id": "lp:zcPSsR3D4LIJorPR",
         "alt": "3410 Wonder View Dr"
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []
@@ -2575,10 +2511,6 @@ export const properties: Property[] = [
       {
         "id": "lp:nxGjkbHpTNUziJP9",
         "alt": "3411 Tareco Dr"
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []
@@ -2639,10 +2571,6 @@ export const properties: Property[] = [
       {
         "id": "lp:lgyieo7q4kicd2zng1t3",
         "alt": "3449 Oak Glen Dr"
-      },
-      {
-        "id": "lp:omknmejiigj4ybcp4vhc",
-        "alt": "Karen Medved"
       }
     ],
     "description": []

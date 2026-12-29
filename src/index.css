@@ -541,7 +541,7 @@
      eases back out of its push-in. */
   .film-mask {
     --film-x: 5%;
-    --film-y: 42%;
+    --film-y: 16%;
     --open: min(1, var(--p, 0) * 1.42);
     clip-path: inset(
       calc(var(--film-y) * (1 - var(--open)))
@@ -551,8 +551,8 @@
 
   @media (min-width: 768px) {
     .film-mask {
-      --film-x: 26%;
-      --film-y: 30%;
+      --film-x: 8%;
+      --film-y: 13%;
     }
   }
 
