@@ -15,6 +15,7 @@ export const neighborhoodGuides: Neighborhood[] = [
     ],
     "image": {
       "id": "lp:tiak8jwyahk6wwdryqyv",
+      "focus": "50% 65%",
       "alt": "The Hollywood sign on a sunlit hillside"
     }
   },
@@ -50,6 +51,7 @@ export const neighborhoodGuides: Neighborhood[] = [
     ],
     "image": {
       "id": "lp:j9e8odpxvmcb9u5j4brm",
+      "focus": "50% 37%",
       "alt": "Outside Aroma cafe in Studio City"
     }
   },
@@ -84,6 +86,7 @@ export const neighborhoodGuides: Neighborhood[] = [
     ],
     "image": {
       "id": "lp:rqy5ame0nij0vkcos1ji",
+      "focus": "50% 78%",
       "alt": "Two dogs greeting on a leafy neighborhood street"
     }
   },

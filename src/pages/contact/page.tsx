@@ -13,7 +13,7 @@ export default function ContactPage() {
         title="Contact Us"
         description="Fill out the form to learn more about buying or selling a house in your area."
         image={mediaUrl("cl:yv6vktanzwihxgyzfw6r/groupskintchupcropll-6668", 1920)}
-        position="object-[center_8%]"
+        focus="50% 15%"
       />
       <section className="px-4 py-16 md:px-10 md:py-24">
         <div className="mx-auto grid max-w-[1300px] gap-14 lg:grid-cols-12">

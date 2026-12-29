@@ -12,7 +12,7 @@ export default function TestimonialsPage() {
         title="Testimonials"
         description="In their own words: buyers and sellers who worked with Team Medved."
         image={mediaUrl("cl:lpdjd4dt2baoer8ekqna/groupskintchupcropll-6640", 1920)}
-        position="object-[center_8%]"
+        focus="50% 15%"
       />
       <section className="px-4 py-16 md:px-10 md:py-24">
         <div className="mx-auto max-w-[1500px] gap-x-14 md:columns-2">

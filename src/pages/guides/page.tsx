@@ -14,7 +14,7 @@ export default function GuidePage({ kind }: { kind: "buyers" | "sellers" }) {
         label={buying ? "Buyer's Guide" : "Seller's Guide"}
         title={guide.title}
         description={guide.intro}
-        image={mediaUrl(guide.steps[0].image?.id ?? "", 1920)}
+        image={mediaUrl(guide.steps[buying ? 1 : 0].image?.id ?? "", 1920)}
       />
       <section className="px-4 py-16 md:px-10 md:py-24">
         <ol className="mx-auto max-w-[1300px] space-y-16 md:space-y-24">

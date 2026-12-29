@@ -4,6 +4,8 @@ export default {
   darkMode: "class",
   theme: {
     extend: {
+      // In-between shades the design uses; Tailwind drops them unless listed.
+      opacity: { 12: "0.12", 18: "0.18", 46: "0.46", 62: "0.62", 72: "0.72", 88: "0.88" },
       colors: {
         background: {
           50: "oklch(var(--background-50) / <alpha-value>)",

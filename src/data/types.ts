@@ -2,6 +2,8 @@
 export interface Media {
   id: string;
   alt: string;
+  /** Part of the photo to keep in view when it is cropped, e.g. "50% 20%". */
+  focus?: string;
 }
 
 export type PropertyStatus = "sale" | "lease" | "sold" | "leased";

@@ -28,7 +28,7 @@ export default function AboutPage() {
         label="Team Medved"
         title="Meet the Team"
         image={mediaUrl(TEAM_PHOTO, 1920)}
-        position="object-[center_8%]"
+        focus="50% 15%"
       />
 
       <section className="px-4 py-20 md:px-10 md:py-28">

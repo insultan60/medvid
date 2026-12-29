@@ -12,7 +12,7 @@ export default function CommunityPage() {
         label="Giving back"
         title="Our Community"
         description="Neighborhood events, donation drives and volunteer days with Team Medved."
-        image={mediaUrl("cl:iufwyhuf8fzpyzfoi4de/img_3862", 1920)}
+        image={mediaUrl("cl:h1tm709apfhfdxzymnit/c00b5035-1", 1920)}
       />
       {communityEvents.map((event, index) => (
         <section

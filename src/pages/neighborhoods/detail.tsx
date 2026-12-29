@@ -31,6 +31,7 @@ export default function NeighborhoodDetailPage() {
         title={hood.name}
         description={hood.tagline}
         image={mediaUrl(hood.image.id, 1920)}
+        focus={hood.image.focus}
         parent={{ label: "All neighborhoods", to: "/communities" }}
       />
       <section className="px-4 py-16 md:px-10 md:py-24">
