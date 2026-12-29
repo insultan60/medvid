@@ -6,6 +6,17 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pageSeo } from "./src/data/seo";
 // import { readdyJsxRuntimeProxyPlugin } from "./vite.jsx-runtime-proxy";
 
+// Where this build is hosted. Link previews need full addresses that really open.
+const siteUrl = (process.env.SITE_URL || "https://teammedved.net").replace(/\/$/, "");
+
+/** Fills in the hosted address used by link previews. */
+function siteAddress(): Plugin {
+  return {
+    name: "site-address",
+    transformIndexHtml: (html) => html.replace(/__SITE_URL__/g, siteUrl),
+  };
+}
+
 /**
  * Writes a real index.html for every page after the build, each with its own
  * title and description. Without this, opening or sharing an inner link on
@@ -27,13 +38,20 @@ function staticPages(): Plugin {
         const title = escape(seo.title);
         const description = escape(seo.description);
         const url = `https://teammedved.net${path}`;
-        const html = template
+        let html = template
           .replace(/<title>[^<]*<\/title>/, () => `<title>${title}</title>`)
           .replace(/(<meta name="description" content=")[^"]*/, (_, tag) => tag + description)
           .replace(/(<link rel="canonical" href=")[^"]*/, (_, tag) => tag + url)
-          .replace(/(<meta property="og:url" content=")[^"]*/, (_, tag) => tag + url)
+          .replace(/(<meta property="og:url" content=")[^"]*/, (_, tag) => `${tag}${siteUrl}${path}/`)
           .replace(/(<meta (?:property="og|name="twitter):title" content=")[^"]*/g, (_, tag) => tag + title)
           .replace(/(<meta (?:property="og|name="twitter):description" content=")[^"]*/g, (_, tag) => tag + description);
+        const image = seo.image;
+        if (image) {
+          html = html
+            .replace(/(<meta (?:property="og|name="twitter):image" content=")[^"]*/g, (_, tag) => tag + escape(image.url))
+            .replace(/(<meta property="og:image:alt" content=")[^"]*/, (_, tag) => tag + escape(image.alt))
+            .replace(/\s*<meta property="og:image:(?:width|height)"[^>]*>/g, "");
+        }
         mkdirSync(resolve(outDir, path.slice(1)), { recursive: true });
         writeFileSync(resolve(outDir, path.slice(1), "index.html"), html);
       }
@@ -56,6 +74,7 @@ export default defineConfig({
   plugins: [
     // ...proxyPlugins,
     react(),
+    siteAddress(),
     staticPages(),
     AutoImport({
       imports: [

@@ -1,7 +1,8 @@
+/** Counted from the homes and neighborhood guides on this site (src/data). */
 export const homeStats = [
-  { value: "$50M", label: "Career Sales Volume" },
-  { value: "$600M", label: "Active Listings" },
-  { value: "$122M", label: "Closed Volume" },
+  { value: "48", label: "Homes Sold, Shown On This Site" },
+  { value: "8", label: "Homes Leased, Shown On This Site" },
+  { value: "9", label: "Los Angeles Neighborhoods" },
 ];
 
 export const heroMedia = {
@@ -172,48 +173,36 @@ export const buySellPanels = [
 export const workWithUsImage =
   "https://res.cloudinary.com/luxuryp/videos/f_auto,q_auto/so_0,eo_0/oop4tlazzjtt9zqtkswf/los-angeles-skyline-sunset.jpg";
 
-export const instagramPosts = [
+export const instagramTiles = [
   {
     image:
       "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/02d14789-f6c3-475a-91dd-dfb0a14e80dc",
-    caption: "Golden hour over the Hollywood Hills",
-    likes: "2,341",
-    location: "Hollywood Hills",
+    alt: "Los Angeles home",
   },
   {
     image:
       "https://res.cloudinary.com/luxuryp/images/w_1280,c_limit,f_auto,q_auto/coq5es8sqxjrmsvlpax0/modern-villa-deck",
-    caption: "Modern villa deck with endless views",
-    likes: "1,982",
-    location: "Beverly Hills",
+    alt: "Modern villa deck",
   },
   {
     image:
       "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/38325a37-405f-4dc5-86a0-f6b2c1bf0098",
-    caption: "A view worth waking up for",
-    likes: "3,120",
-    location: "Sunset Strip",
+    alt: "The Viewcrest Lodge, Studio City",
   },
   {
     image:
       "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/wxmey70nu55vaypbkgag",
-    caption: "Mid-century charm meets California light",
-    likes: "1,754",
-    location: "Los Feliz",
+    alt: "Luxury lease in Fryman Canyon, Studio City",
   },
   {
     image:
       "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/j9e8odpxvmcb9u5j4brm",
-    caption: "Your next chapter starts here",
-    likes: "2,605",
-    location: "West Hollywood",
+    alt: "Studio City",
   },
   {
     image:
       "https://res.cloudinary.com/luxuryp/images/f_auto,q_auto/ts59ibngu0om2ebj0ee9/lpsocial_close-up_of_modern_luxurious_home_backyard_in_burbank__cb26eb30-50f8-4e1a-abeb-b61494bf4bda",
-    caption: "Backyard serenity in Burbank",
-    likes: "1,428",
-    location: "Burbank",
+    alt: "Modern home and backyard",
   },
 ];
 
@@ -222,14 +211,3 @@ export const compassLogo =
 
 export const footerImage =
   "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85/https://media-production.lp-cdn.com/media/cvxsmv0ke5zqrkqvpfk0";
-
-export const pressNames = [
-  "The Wall Street Journal",
-  "Architectural Digest",
-  "The New York Times",
-  "Los Angeles Times",
-  "Forbes",
-  "Mansion Global",
-  "Dwell",
-  "Robb Report",
-];

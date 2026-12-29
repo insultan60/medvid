@@ -35,6 +35,9 @@ jobs:
           REPO="${{ github.event.repository.name }}"
           if [[ "$REPO" == *.github.io ]]; then echo "BASE_PATH=/" >> "$GITHUB_ENV"
           else echo "BASE_PATH=/$REPO/" >> "$GITHUB_ENV"; fi
+          SITE="https://${GITHUB_REPOSITORY_OWNER,,}.github.io"
+          if [[ "$REPO" == *.github.io ]]; then echo "SITE_URL=$SITE" >> "$GITHUB_ENV"
+          else echo "SITE_URL=$SITE/$REPO" >> "$GITHUB_ENV"; fi
 
       - name: Build
         run: npm run build

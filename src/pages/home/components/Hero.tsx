@@ -132,16 +132,16 @@ export default function Hero() {
 
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
             <div className="flex items-baseline gap-2.5">
-              <span className="font-heading text-[0.95rem] font-medium tracking-[-0.01em] text-background-50">500+</span>
+              <span className="font-heading text-[0.95rem] font-medium tracking-[-0.01em] text-background-50">9</span>
               <span className="font-body text-[0.78rem] font-normal text-background-50/60">
-                Homes Sold
+                Neighborhoods
               </span>
             </div>
             <span className="hidden h-4 w-px bg-background-50/25 sm:block" aria-hidden="true" />
             <div className="flex items-baseline gap-2.5">
-              <span className="font-heading text-[0.95rem] font-medium tracking-[-0.01em] text-background-50">2004</span>
+              <span className="font-heading text-[0.95rem] font-medium tracking-[-0.01em] text-background-50">Nearly 30</span>
               <span className="font-body text-[0.78rem] font-normal text-background-50/60">
-                Established
+                Years of Experience
               </span>
             </div>
             <span className="hidden h-4 w-px bg-background-50/25 sm:block" aria-hidden="true" />

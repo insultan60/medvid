@@ -2,8 +2,8 @@
 export const contact = {
   phone: "(310) 266-4236",
   phoneHref: "tel:+13102664236",
-  // To confirm with the client: teammedved.net publishes karen.medved@compass.com.
-  email: "teammedved@compass.com",
+  // The address published on teammedved.net.
+  email: "karen.medved@compass.com",
   street: "12001 Ventura Place, Ste 100",
   city: "Studio City, CA 91604",
   dre: "CA DRE# 01235215",

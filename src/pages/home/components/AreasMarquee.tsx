@@ -1,19 +1,20 @@
-import { pressNames } from "@/mocks/home";
+import { neighborhoods } from "@/mocks/home";
 
-const marqueeItems = [...pressNames, ...pressNames];
+const areaNames = neighborhoods.map((area) => area.name);
+const marqueeItems = [...areaNames, ...areaNames];
 
 /**
- * Press ticker — a solid ink band with a centred serif title and the names
+ * Neighborhood ticker — a solid ink band with a centred serif title and the names
  * running continuously behind hairline dividers. Pauses on hover.
  */
-export default function PressMarquee() {
+export default function AreasMarquee() {
   return (
     <section className="overflow-hidden bg-primary-500 py-14 md:py-20">
       <div className="mx-auto mb-10 flex max-w-[1500px] items-baseline justify-between gap-6 px-4 md:mb-14 md:px-10">
         <h2 className="font-heading text-[1.35rem] tracking-[0.05em] text-background-50 md:text-[1.7rem]">
-          As Seen In
+          Where We Work
         </h2>
-        <span className="font-label text-[8px] text-background-50/45">Press &amp; Editorial</span>
+        <span className="font-label text-[8px] text-background-50/45">Los Angeles</span>
       </div>
 
       <div className="group relative flex overflow-hidden">

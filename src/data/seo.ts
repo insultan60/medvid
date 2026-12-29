@@ -1,9 +1,12 @@
+import { mediaUrl } from "./media";
 import { neighborhoodGuides } from "./neighborhoods.data";
 import { properties } from "./properties.data";
 
 export interface PageSeo {
   title: string;
   description: string;
+  /** Photo for link previews. Pages without one use the site default. */
+  image?: { url: string; alt: string };
 }
 
 const suffix = " | Team Medved";
@@ -78,8 +81,10 @@ for (const hood of neighborhoodGuides) {
 const statusText = { sale: "For sale", lease: "For lease", sold: "Sold", leased: "Leased" };
 
 for (const home of properties) {
+  const photo = home.images[0];
   pageSeo[`/properties/${home.slug}`] = {
     title: `${home.name}${suffix}`,
     description: `${statusText[home.status]} with Team Medved: ${home.name}, ${home.address}. ${home.price}.`,
+    image: photo && { url: mediaUrl(photo.id, 1200), alt: photo.alt },
   };
 }

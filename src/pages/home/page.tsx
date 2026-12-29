@@ -9,7 +9,7 @@ import CityFilm from "@/pages/home/components/CityFilm";
 import HeroPropertyCarousel from "@/pages/home/components/HeroPropertyCarousel";
 import StatsBand from "@/pages/home/components/StatsBand";
 import QuickJump from "@/pages/home/components/QuickJump";
-import PressMarquee from "@/pages/home/components/PressMarquee";
+import AreasMarquee from "@/pages/home/components/AreasMarquee";
 import FeaturedProperties from "@/pages/home/components/FeaturedProperties";
 import AboutUs from "@/pages/home/components/AboutUs";
 import BuySellSplit from "@/pages/home/components/BuySellSplit";
@@ -50,7 +50,7 @@ export default function Home() {
             sections physically ride up over it as you scroll. */}
         <div className="relative z-[2] bg-background-50">
           <QuickJump />
-          <PressMarquee />
+          <AreasMarquee />
           <FeaturedProperties />
         </div>
         {/* Pinned photo chapter — the following layer paints over it. */}
