@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
+import { useNavigationType } from "react-router-dom";
 import Navbar from "@/components/feature/Navbar";
 import Footer from "@/components/feature/Footer";
 import ContactModal from "@/components/feature/ContactModal";
@@ -26,6 +27,13 @@ import InstagramFeed from "@/pages/home/components/InstagramFeed";
 export default function Home() {
   const [contactOpen, setContactOpen] = useState(false);
   const openContact = () => setContactOpen(true);
+  const navigationType = useNavigationType();
+
+  useLayoutEffect(() => {
+    document.title = "Team Medved | Los Angeles Luxury Real Estate Agents";
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", "https://teammedved.net/");
+    if (navigationType !== "POP") window.scrollTo(0, 0);
+  }, [navigationType]);
 
   return (
     <div className="relative isolate min-h-screen font-body">

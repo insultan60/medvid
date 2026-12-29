@@ -1,17 +1,12 @@
 import { useEffect } from "react";
-import { useFormSubmit } from "@/hooks/useFormSubmit";
-import ButtonLabel from "@/components/base/ButtonLabel";
+import ContactForm from "@/components/feature/ContactForm";
 
 interface ContactModalProps {
   open: boolean;
   onClose: () => void;
 }
 
-const FORM_ADDR = "https://readdy.ai/api/form/dahcu0bp14a1h3mr6j1g";
-
 export default function ContactModal({ open, onClose }: ContactModalProps) {
-  const { status, message, submit } = useFormSubmit(FORM_ADDR);
-
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
@@ -28,9 +23,6 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
   }, [open]);
 
   if (!open) return null;
-
-  const inputClass =
-    "box-border w-full border border-foreground-950/20 bg-transparent px-4 py-3 font-body text-sm text-foreground-950 outline-none transition-colors placeholder:text-foreground-400 focus:border-foreground-950 focus:ring-0";
 
   return (
     <div
@@ -67,112 +59,9 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
           in touch shortly.
         </p>
 
-        <form
-          data-readdy-form
-          id="contact-us-form"
-          onSubmit={submit}
-          className="mt-6 flex flex-col gap-4"
-        >
-          <div className="flex flex-col gap-2">
-            <label htmlFor="contact-name" className="font-label text-[10px] text-secondary-600">
-              Full Name
-            </label>
-            <input
-              id="contact-name"
-              name="name"
-              type="text"
-              required
-              autoComplete="name"
-              placeholder="Your full name"
-              className={inputClass}
-            />
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="flex flex-col gap-2">
-              <label htmlFor="contact-phone" className="font-label text-[10px] text-secondary-600">
-                Phone
-              </label>
-              <input
-                id="contact-phone"
-                name="phone"
-                type="tel"
-                autoComplete="tel"
-                placeholder="(000) 000-0000"
-                className={inputClass}
-              />
-            </div>
-            <div className="flex flex-col gap-2">
-              <label htmlFor="contact-email" className="font-label text-[10px] text-secondary-600">
-                Email
-              </label>
-              <input
-                id="contact-email"
-                name="email"
-                type="email"
-                required
-                autoComplete="email"
-                placeholder="you@email.com"
-                className={inputClass}
-              />
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="contact-message" className="font-label text-[10px] text-secondary-600">
-              Message
-            </label>
-            <textarea
-              id="contact-message"
-              name="message"
-              rows={4}
-              maxLength={500}
-              placeholder="How can we help?"
-              className={`${inputClass} resize-none`}
-            />
-          </div>
-
-          <input
-            className="form-field-alt"
-            type="text"
-            name="website_alt"
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            readOnly
-          />
-
-          <label className="flex items-start gap-3 font-body text-xs leading-relaxed text-foreground-700">
-            <input
-              type="checkbox"
-              name="consent"
-              required
-              className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-primary-500"
-            />
-            I consent to being contacted by Team Medved by phone, email, or text message regarding
-            my real estate inquiry.
-          </label>
-
-          {status !== "idle" && message && (
-            <p
-              className={`border px-4 py-3 font-body text-xs ${
-                status === "error"
-                  ? "border-accent-600/40 bg-accent-100 text-accent-900"
-                  : "border-foreground-950/15 bg-background-100 text-foreground-900"
-              }`}
-            >
-              {message}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            disabled={status === "submitting"}
-            className="btn btn-fill mt-1 inline-flex cursor-pointer items-center justify-center whitespace-nowrap bg-primary-500 px-7 py-4 btn-label text-background-50 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <ButtonLabel>{status === "submitting" ? "Sending..." : "Submit"}</ButtonLabel>
-          </button>
-        </form>
+        <div className="mt-6">
+          <ContactForm id="contact" />
+        </div>
       </div>
     </div>
   );

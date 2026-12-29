@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { compassLogo, logos } from "@/mocks/home";
+import { contact } from "@/data/contact";
 
 const footerColumns = [
   {
@@ -91,10 +92,10 @@ export default function Footer() {
                 (310) 266-4236
               </a>
               <a
-                href="mailto:teammedved@compass.com"
+                href={`mailto:${contact.email}`}
                 className="link-underline font-body text-xs text-foreground-700 transition-colors hover:text-primary-500"
               >
-                teammedved@compass.com
+                {contact.email}
               </a>
             </address>
             <p className="mt-8 max-w-xs font-body text-[11px] font-light leading-relaxed text-foreground-600">

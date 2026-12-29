@@ -3,7 +3,9 @@ import Reveal from "@/components/base/Reveal";
 import StackPanel from "@/components/base/StackPanel";
 import SectionBackdrop from "@/components/base/SectionBackdrop";
 import Eyebrow from "@/components/base/Eyebrow";
-import { sectionBackdrops, testimonials } from "@/mocks/home";
+import { Link } from "react-router-dom";
+import { sectionBackdrops } from "@/mocks/home";
+import { testimonials } from "@/data/testimonials.data";
 
 export default function Testimonials() {
   const [active, setActive] = useState(0);
@@ -94,7 +96,7 @@ export default function Testimonials() {
               <span className="mr-2 align-top font-heading text-2xl text-background-50/45 md:text-3xl">
                 &ldquo;
               </span>
-              {current.quote}
+              {current.excerpt}
             </blockquote>
 
             <figcaption key={`meta-${active}`} className="mt-9 animate-fade-up">
@@ -124,6 +126,12 @@ export default function Testimonials() {
                   {String(index + 1).padStart(2, "0")}
                 </button>
               ))}
+              <Link
+                to="/testimonials"
+                className="link-underline ml-auto font-body text-xs text-background-50/80 hover:text-background-50"
+              >
+                Read the full reviews
+              </Link>
             </div>
           </figure>
         </Reveal>

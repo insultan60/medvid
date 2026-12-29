@@ -31,41 +31,21 @@ export const logos = {
 
 export const featuredProperties = [
   {
-    id: "million-dollar-hollywood-home",
-    name: "Million Dollar Hollywood Home",
-    address: "1014 N Alexandria, Los Angeles, CA 90028",
-    price: "$1,000,000",
-    meta: "",
-    tag: "For Sale",
-    image:
-      "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/02d14789-f6c3-475a-91dd-dfb0a14e80dc",
-  },
-  {
     id: "stonecrest-lodge-in-studio-city",
     name: "The Viewcrest Lodge in Studio City",
     address: "12309 Viewcrest Rd, Studio City 91604",
-    price: "$28,000,000",
-    meta: "Studio · 10,833 Sq.Ft.",
+    price: "$24,999,000",
+    meta: "10,833 Sq.Ft.",
     tag: "For Sale",
     image:
       "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/38325a37-405f-4dc5-86a0-f6b2c1bf0098",
   },
   {
-    id: "hollywood-manor-birds-house",
-    name: "Hollywood Manor Bird's Nest",
-    address: "3234 Hillock Drive, Los Angeles 90068",
-    price: "$1,370,000",
-    meta: "1,703 Sq.Ft.",
-    tag: "For Sale",
-    image:
-      "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/1a560134-e0ea-4144-b727-204f3dc8ad6a",
-  },
-  {
     id: "luxury-lease-in-studio-citys-fryman-canyon",
     name: "Luxury Lease in Studio City's Fryman Canyon",
-    address: "Call For Address",
+    address: "Address on request",
     price: "$25,000/mo",
-    meta: "Studio · 5,200 Sq.Ft.",
+    meta: "5,200 Sq.Ft.",
     tag: "For Lease",
     image:
       "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/wxmey70nu55vaypbkgag",
@@ -252,42 +232,4 @@ export const pressNames = [
   "Mansion Global",
   "Dwell",
   "Robb Report",
-];
-
-export const testimonials = [
-  {
-    quote:
-      "Karen and the team guided us through every step of buying our first home in Los Feliz. They knew the market cold and never let us settle for less than what we deserved.",
-    name: "Daniel & Priya R.",
-    role: "First-time buyers",
-    location: "Los Feliz",
-  },
-  {
-    quote:
-      "We listed with Team Medved after months on the market with another agent. Staged, re-shot, and sold in eleven days, above asking. That's the difference real expertise makes.",
-    name: "Meredith Cole",
-    role: "Seller",
-    location: "Studio City",
-  },
-  {
-    quote:
-      "Relocating from out of state is stressful, but they made it feel effortless. Every question answered, every showing arranged, and a negotiation that saved us six figures.",
-    name: "Anthony Bianchi",
-    role: "Buyer",
-    location: "Sherman Oaks",
-  },
-  {
-    quote:
-      "As an investor I've worked with a lot of agents. Team Medved is the only group I trust to find off-market opportunities in the hills before they ever hit the public market.",
-    name: "Gregory Sokolov",
-    role: "Investor",
-    location: "Hollywood Hills",
-  },
-  {
-    quote:
-      "They treated the sale of our family home like it was their own. Honest guidance, impeccable marketing, and a closing that went off without a single surprise.",
-    name: "The Alvarez Family",
-    role: "Seller",
-    location: "Toluca Lake",
-  },
 ];
